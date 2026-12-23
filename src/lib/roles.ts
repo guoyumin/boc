@@ -1,10 +1,10 @@
 /**
  * 角色：中文名 ↔ 官方英文 id ↔ 阵营 ↔ 图标。
  *
- * 数据来自 `src/lib/roles-data.ts`（由 `npm run gen:roles` 从 TPI 官方仓库生成，别手改）。
- * 以前这里是手工维护的 23 条映射，加角色容易漏；现在 177 个官方角色一次到位，
- * 阵营也跟着官方的 team 字段走，不用再一条条补。
+ * 官方角色表由 npm run gen:roles 从 TPI 仓库生成。自制角色只补图标，
+ * 不影响官方角色判定、阵营筛选和表单选项。
  */
+import { CUSTOM_ROLE_ICONS } from "./custom-role-icons";
 import { OFFICIAL_ROLES, type RoleTeam } from "./roles-data";
 
 /** 不绑定角色的成就用这个：那个带角的门环纹样 */
@@ -19,7 +19,7 @@ export function normalizeRoleName(role: string): string {
   return role.replace(/[\s\-‐‑–—·•・．.]/g, "");
 }
 
-/** 归一化后的名字 → 官方角色，查表都走这里 */
+/** 归一化后的名字 → 官方角色 */
 const BY_KEY = new Map(OFFICIAL_ROLES.map((r) => [normalizeRoleName(r.zh), r]));
 
 function lookup(role: string) {
@@ -29,7 +29,8 @@ function lookup(role: string) {
 /** 没配图标的角色回落到门环纹样，别让页面开天窗 */
 export function roleSlug(role: string): string {
   if (role === GENERIC_ROLE) return GENERIC_SLUG;
-  return lookup(role)?.id ?? GENERIC_SLUG;
+  const key = normalizeRoleName(role);
+  return BY_KEY.get(key)?.id ?? CUSTOM_ROLE_ICONS.get(key) ?? GENERIC_SLUG;
 }
 
 /** 是不是官方角色名（连字符、空格的差异不算）。手填的、写错的、以及「通用」都返回 false。 */

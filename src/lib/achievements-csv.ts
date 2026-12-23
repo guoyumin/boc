@@ -8,7 +8,7 @@
  */
 import { RARITIES, type Rarity } from "@/db/schema";
 import { asRarity } from "@/lib/labels";
-import { GENERIC_ROLE, canonicalRole, isOfficialRole } from "@/lib/roles";
+import { GENERIC_ROLE, canonicalRole, isOfficialRole, roleSlug } from "@/lib/roles";
 
 /**
  * 星数 → 四档稀有度。飞书底稿里稀有度是 1–5 星，站内是四档。
@@ -220,7 +220,8 @@ export function parseAchievementsTable(text: string, existingNames: string[] = [
     // 官方写法优先：「诺达鲺」进来存成「诺-达鲺」，库里只留一种写法
     const role = canonicalRole(get("role"));
     if (role !== GENERIC_ROLE && !isOfficialRole(role)) {
-      warnings.push(`「${role}」不是官方角色名，图标会用通用纹样，红蓝筛选里也不会出现`);
+      const fallback = roleSlug(role) === roleSlug(GENERIC_ROLE) ? "图标会用通用纹样，" : "";
+      warnings.push(`「${role}」不是官方角色名，${fallback}不会出现在红蓝筛选中`);
     }
 
     let rarity: Rarity | null = null;

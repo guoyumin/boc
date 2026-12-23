@@ -270,7 +270,7 @@ erDiagram
 |---|---|---|
 | name | text unique | 成就名称 |
 | description | text | 达成条件 |
-| icon | text | 已废弃的 emoji 字段，不再读写；界面上一律用 `role` 对应的官方角色图标 |
+| icon | text | 已废弃的 emoji 字段，不再读写。界面按 `role` 查找官方或自制角色图标，未匹配时显示通用纹样 |
 | role | text | 角色名，如 `通用` / `厨师` / `麻脸巫婆`，与 `docs/achievements.tsv` 一致 |
 | rarity | text | `common` / `rare` / `epic` / `legendary`，积分 1 / 3 / 5 / 10 |
 | script_name | text null | 剧本专属成就的剧本名；null = 全局成就 |
@@ -332,6 +332,7 @@ boc/
 │   │   ├── labels.ts          # 中文映射、稀有度工具
 │   │   ├── roles.ts           # 角色名 ↔ 官方 id ↔ 阵营 ↔ 图标（数据在 roles-data.ts）
 │   │   ├── roles-data.ts      # 自动生成：177 个官方角色
+│   │   ├── custom-role-icons.ts # 非官方角色名 → 本地图标
 │   │   └── achievements-csv.ts # 成就表格导入导出（纯函数，客户端也用）
 │   └── actions/               # Server Actions，按领域分文件
 ├── scripts/
