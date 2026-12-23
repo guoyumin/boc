@@ -1,4 +1,4 @@
-// 钟楼百科的角色图标，来源链接见 README。与自动生成的官方角色表分开维护。
+// 非官方角色图标，来源链接见 README。与自动生成的官方角色表分开维护。
 // 文件为 public/roles/cn-<拼音>.webp，和官方图标一样裁掉留白、等比缩放到 128px。
 export const CUSTOM_ROLE_ICONS = new Map<string, string>([
   // 华灯初上
@@ -60,4 +60,8 @@ export const CUSTOM_ROLE_ICONS = new Map<string, string>([
   // 无声恐惧
   ["寂", "cn-ji"],
   ["陪侍", "cn-peishi"],
+
+  // 集石魔典
+  ["书童", "cn-shutong"],
+  ["偃师", "cn-yanshi"],
 ]);
