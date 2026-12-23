@@ -1,7 +1,7 @@
 import { isMaskIcon, roleIconSrc } from "@/lib/roles";
 
 /**
- * 角色图标。官方美术，深色底上直接用原图。
+ * 角色图标。彩色美术在深色底上直接用原图。
  * 尺寸走 className，默认跟一行文字差不多高。
  */
 export default function RoleIcon({

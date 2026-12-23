@@ -102,9 +102,12 @@ describe("parseAchievementsTable", () => {
   });
 
   it("非官方角色不拦，只在预览里提醒", () => {
-    const r = parseAchievementsTable("name,role\n甲,自制角色");
+    const r = parseAchievementsTable("name,role\n甲,自制角色\n乙,书生");
     expect(r.rows[0].skip).toBeNull();
     expect(r.rows[0].warnings[0]).toContain("不是官方角色名");
+    expect(r.rows[0].warnings[0]).toContain("通用纹样");
+    expect(r.rows[1].warnings[0]).toContain("红蓝筛选");
+    expect(r.rows[1].warnings[0]).not.toContain("通用纹样");
   });
 
   it("坏行给行号和原因，好行照常导", () => {

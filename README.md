@@ -58,3 +58,5 @@ SEED_DEMO=1 npm run dev
 ## 声明
 
 本项目是玩家自发维护的非官方工具，与 The Pandemonium Institute 无关。《血染钟楼》及相关角色、图片版权归其所有者。
+
+成就墙的非官方角色图标取自钟楼百科的[华灯初上](https://wiki.biligame.com/bloodontheclocktower/华灯初上)、[山雨欲来](https://wiki.biligame.com/bloodontheclocktower/山雨欲来)、[刀客](https://wiki.biligame.com/bloodontheclocktower/刀客)及《无声恐惧》的[寂](https://wiki.biligame.com/bloodontheclocktower/寂)和[陪侍](https://wiki.biligame.com/bloodontheclocktower/陪侍)页面。图标随站点发布，角色名映射见 [custom-role-icons.ts](src/lib/custom-role-icons.ts)。
